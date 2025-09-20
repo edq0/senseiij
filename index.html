@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Eds.Q 💖</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(to bottom right, #ffe6f0, #ffccf2);
+      color: #a64d79;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: 3em;
+      color: #d63384;
+    }
+
+    header p {
+      font-size: 1.2em;
+      color: #b30059;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+      border: 5px solid #ffb6c1;
+      box-shadow: 0 4px 10px rgba(255, 105, 180, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05) rotate(-1deg);
+      box-shadow: 0 8px 20px rgba(255, 105, 180, 0.4);
+    }
+
+    /* 💌 Envelope Styles */
+    .envelope-container {
+      display: flex;
+      justify-content: center;
+      margin: 50px 0 20px;
+    }
+
+    .envelope-wrapper {
+      cursor: pointer;
+      text-align: center;
+      max-width: 400px;
+    }
+
+    .envelope {
+      width: 100px;
+      height: 60px;
+      background: #fff0f5;
+      border: 2px solid #ffb6c1;
+      position: relative;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+      transition: transform 0.3s ease;
+      margin: 0 auto;
+    }
+
+    .envelope:hover {
+      transform: scale(1.1);
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-left: 50px solid transparent;
+      border-right: 50px solid transparent;
+      border-bottom: 30px solid #ffc0cb;
+      width: 0;
+      height: 0;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .letter {
+      font-size: 2em;
+      text-align: center;
+      line-height: 60px;
+      color: #d63384;
+      animation: wiggle 2s infinite ease-in-out;
+    }
+
+    @keyframes wiggle {
+      0%,
+      100% {
+        transform: rotate(0deg);
+      }
+
+      25% {
+        transform: rotate(2deg);
+      }
+
+      75% {
+        transform: rotate(-2deg);
+      }
+    }
+
+    .hidden-message {
+      margin-top: 20px;
+      background: #fff0f5;
+      padding: 20px;
+      border: 2px solid #ffb6c1;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(255, 105, 180, 0.2);
+      color: #a64d79;
+      font-size: 1em;
+      line-height: 1.6;
+      display: none;
+      animation: fadeIn 0.5s ease-in-out;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      font-size: 0.9em;
+      color: #b30059;
+    }
+
+    .hearts {
+      font-size: 2em;
+      animation: float 2s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+    <h1>Moments of My Baby ✿</h1>
+    <p>Filled with love and memories <span class="hearts">💕</span></p>
+  </header>
+
+  <section class="gallery">
+    <img src="14.jfif" alt="Sweet Memory 1" />
+    <img src="2.jfif" alt="Sweet Memory 2" />
+    <img src="3.jfif" alt="Sweet Memory 3" />
+    <img src="4.jfif" alt="Sweet Memory 4" />
+    <img src="5.jfif" alt="Sweet Memory 5" />
+    <img src="6.jfif" alt="Sweet Memory 6" />
+    <img src="7.jfif" alt="Sweet Memory 7" />
+    <img src="8.jfif" alt="Sweet Memory 8" />
+    <img src="9.jfif" alt="Sweet Memory 9" />
+    <img src="11.jfif" alt="Sweet Memory 10" />
+    <img src="12.jfif" alt="Sweet Memory 11" />
+    <img src="13.jfif" alt="Sweet Memory 12" />
+    <img src="1.jfif" alt="Sweet Memory 13" />
+    <img src="15.jfif" alt="Sweet Memory 14" />
+    <img src="10.jfif" alt="Sweet Memory 15" />
+  </section>
+
+  <!-- 💌 Envelope with hidden message -->
+  <div class="envelope-container">
+    <div class="envelope-wrapper" onclick="toggleMessage()" title="Click to open the love letter">
+      <div class="envelope">
+        <div class="letter">💌</div>
+      </div>
+      <div class="hidden-message" id="loveMessage">
+        <p>My sweet little one,</p> <br>
+        <p>From the moment I felt you inside me, my heart grew in ways I never knew possible. You are my greatest joy, my tiny miracle, and my forever love. Every day with you is a beautiful adventure, and I promise to hold you close, keep you safe, and love you endlessly. 💖</p> <br>
+        <p>Always yours, Mommy💋</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Ivy 💕 Jayden &mdash; 2025
+  </footer>
+
+  <script>
+    function toggleMessage() {
+      const msg = document.getElementById("loveMessage");
+      if (msg.style.display === "block") {
+        msg.style.display = "none";
+      } else {
+        msg.style.display = "block";
+        msg.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+  </script>
+
+</body>
+
+</html>
+
